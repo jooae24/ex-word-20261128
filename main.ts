@@ -1,37 +1,66 @@
-// ex-word-20261128
-// One-word entry for the "One Word From Your Ex" bounty on make.fun.
-// The program checks the word against the bounty rules and writes it
-// to entry.txt inside the output directory.
+// Entry for the make.fun bounty "One Word From Your Ex".
+// The program makes sure the picked word is a single whitespace-free
+// token of at most 24 characters, then saves it as entry.txt in the
+// output directory.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const ENTRY = "Beta";
+// The word itself. Chosen by the internal jury; do not edit it.
+const EX_WORD = "Beta";
 
-const MIN_CHARS = 1;
-const MAX_CHARS = 24;
+const WORD_LIMIT = 24;
 
-function fail(message: string): never {
-  throw new Error(`invalid entry: ${message}`);
+function isSpaceCode(code: number): boolean {
+  return code === 32 || code === 9 || code === 10 || code === 13;
 }
 
-function validateEntry(word: string): void {
-  if (word.length === 0) fail("entry must not be empty");
-  if (word.length < MIN_CHARS) fail(`entry is shorter than ${MIN_CHARS} character`);
-  if (word.length > MAX_CHARS) {
-    fail(`entry is ${word.length} characters, over the ${MAX_CHARS} limit`);
+function hasAnySpace(word: string): boolean {
+  for (let i = 0; i < word.length; i++) {
+    if (isSpaceCode(word.charCodeAt(i))) {
+      return true;
+    }
   }
-  if (word !== word.trim()) fail("entry must not start or end with whitespace");
-  if (/\s/.test(word)) fail("entry must be exactly one word, with no spaces");
+  return false;
 }
 
-function main(): void {
-  validateEntry(ENTRY);
-  const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-  mkdirSync(outDir, { recursive: true });
-  const target = join(outDir, "entry.txt");
-  writeFileSync(target, `${ENTRY}\n`, "utf8");
-  console.log(`wrote ${ENTRY.length}-character entry to ${target}`);
+function wordLength(word: string): number {
+  return [...word].length;
 }
 
-main();
+function validateWord(word: string): void {
+  if (word.length === 0) {
+    throw new Error("entry must not be empty");
+  }
+  const size = wordLength(word);
+  if (size > WORD_LIMIT) {
+    throw new Error(`entry is ${size} characters, over the ${WORD_LIMIT} limit`);
+  }
+  if (word !== word.trim()) {
+    throw new Error("entry must not start or end with whitespace");
+  }
+  if (hasAnySpace(word)) {
+    throw new Error("entry must be exactly one word, with no spaces");
+  }
+}
+
+function outDir(): string {
+  const envDir = process.env.MAKEFUN_OUTPUT_DIR;
+  return envDir === undefined || envDir === "" ? "/output" : envDir;
+}
+
+function saveWord(word: string): string {
+  const dir = outDir();
+  mkdirSync(dir, { recursive: true });
+  const path = join(dir, "entry.txt");
+  writeFileSync(path, `${word}\n`, "utf8");
+  return path;
+}
+
+function run(): void {
+  validateWord(EX_WORD);
+  const path = saveWord(EX_WORD);
+  console.log(`wrote ${wordLength(EX_WORD)}-character entry to ${path}`);
+}
+
+run();

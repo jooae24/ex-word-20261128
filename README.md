@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/u-brave-eagle-12-one-word-from-your-ex-cfd97ba2/jooae24/ex-word-20261128/rank.svg)](https://make.fun/bounty/u-brave-eagle-12-one-word-from-your-ex-cfd97ba2/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-brave-eagle-12-one-word-from-your-ex-cfd97ba2)
 [![reward](https://make.fun/badge/u-brave-eagle-12-one-word-from-your-ex-cfd97ba2/jooae24/ex-word-20261128/reward.svg)](https://make.fun/bounty/u-brave-eagle-12-one-word-from-your-ex-cfd97ba2?utm_source=github&utm_medium=readme&utm_campaign=u-brave-eagle-12-one-word-from-your-ex-cfd97ba2)
 
-My entry for the "One Word From Your Ex" competition on make.fun — the one word an ex would use to describe you: the version before the stable release. The program validates the word against the 24-character limit and writes it to `entry.txt`. The joke only works because everyone knows what comes after beta.
+My entry for the "One Word From Your Ex" competition on make.fun. The one word an ex would use to describe you: the version before the stable release. The script checks the word against the 24-character limit and saves it as `entry.txt`.
 
 ## Run it
 
